@@ -21,6 +21,14 @@ class _CartScreenState extends State<CartScreen> {
       // Rebuilds the screen so the updated quantity and total appear immediately.
     });
   }
+
+  void decrease(CartItem item) {
+    if (item.quantity <= 1) return;
+    setState(() {
+      item.quantity--;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -33,9 +41,18 @@ class _CartScreenState extends State<CartScreen> {
           return ListTile(
               title: Text(item.name),
               subtitle: Text('${item.quantity} x \$${item.price}'),
-              trailing: IconButton(
-                icon: const Icon(Icons.add),
-                onPressed: () => increase(item),
+              trailing: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  IconButton(
+                    icon: const Icon(Icons.remove),
+                    onPressed: item.quantity > 1 ? () => decrease(item) : null,
+                  ),
+                  IconButton(
+                    icon: const Icon(Icons.add),
+                    onPressed: () => increase(item),
+                  ),
+                ],
               ),
 
 
